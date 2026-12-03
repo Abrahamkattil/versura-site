@@ -15,7 +15,6 @@ a { color: inherit; text-decoration: none; } a:hover { color: #2A55C4; }
 @keyframes vd-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes vd-fromRight { from { opacity: 0; transform: translateX(60px) rotate(8deg); } to { opacity: 1; transform: rotate(4deg); } }
 @keyframes vd-lift { from { transform: rotate(4deg) translateY(0); } to { transform: rotate(-2deg) translateY(-150px); } }
-@keyframes vd-slideL { from { opacity: 0; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
 @keyframes vd-slideR { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
 @keyframes vd-disc { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes vd-up { from { opacity: 0; transform: translateY(140px); } to { opacity: 1; transform: none; } }
@@ -23,7 +22,6 @@ a { color: inherit; text-decoration: none; } a:hover { color: #2A55C4; }
 @keyframes vd-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
 @keyframes vd-shakeA { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 @keyframes vd-shakeB { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
-@keyframes vd-draw { from { stroke-dashoffset: 760; } to { stroke-dashoffset: 0; } }
 @keyframes vd-dot { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
 @keyframes vd-deckL { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-150px, 40px) rotate(-10deg); } }
 @keyframes vd-deckR { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(150px, 40px) rotate(10deg); } }
@@ -43,6 +41,8 @@ a { color: inherit; text-decoration: none; } a:hover { color: #2A55C4; }
 @keyframes vd-hop { 0% { transform: none; } 30% { transform: translateY(-46px) scale(1.04, .96); } 55% { transform: translateY(0) scale(1.07, .93); } 75% { transform: translateY(-12px); } 100% { transform: none; } }
 @keyframes vd-burst { 0% { opacity: 0; transform: translate(0, 0) scale(.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(60deg); } }
 
+@keyframes vd-hopdraw { from { stroke-dashoffset: 140; } to { stroke-dashoffset: 0; } }
+@keyframes vd-tuck { from { opacity: 0; transform: translateY(-48px); } to { opacity: 1; transform: none; } }
 .vd .in { animation: vd-rise .9s var(--ease) both; }
 .vd .d1 { animation-delay: .05s; } .vd .d2 { animation-delay: .15s; } .vd .d3 { animation-delay: .28s; } .vd .d4 { animation-delay: .4s; } .vd .d5 { animation-delay: .55s; }
 @supports (animation-timeline: view()) {
@@ -57,11 +57,18 @@ a { color: inherit; text-decoration: none; } a:hover { color: #2A55C4; }
   .vd .fan .p2 { animation: vd-fanC linear both; animation-timeline: --ex; animation-range: entry 30% cover 50%; }
   .vd .caps span { animation: vd-cap linear both; animation-timeline: --ex; animation-range: cover 40% cover 52%; }
   .vd .row .art .phone { animation: vd-slideR linear both; animation-timeline: view(); animation-range: entry 5% cover 35%; }
-  .vd .row.flip .art .curve { animation: vd-slideL linear both; animation-timeline: view(); animation-range: entry 5% cover 35%; }
   .vd .row .art::before { animation: vd-disc linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
-  .vd .curve path.line { stroke-dasharray: 760; animation: vd-draw linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
-  .vd .curve .pt { transform-box: fill-box; transform-origin: center; animation: vd-dot linear both; animation-timeline: view(); }
-  .vd .curve .p1 { animation-range: cover 14% cover 19%; } .vd .curve .p2 { animation-range: cover 20% cover 25%; } .vd .curve .p3 { animation-range: cover 26% cover 31%; }
+  /* Reviews: the card rises, the path strip slides out from under it, then the hops draw and each review day lands. */
+  .vd .rvp { view-timeline-name: --rv; }
+  .vd .rvc { animation: vd-rise linear both; animation-timeline: --rv; animation-range: entry 0% cover 24%; }
+  .vd .rvt { animation: vd-tuck linear both; animation-timeline: --rv; animation-range: entry 25% cover 30%; }
+  .vd .rvt .hp { stroke-dasharray: 140; animation: vd-hopdraw linear both; animation-timeline: --rv; }
+  .vd .rvt .dt, .vd .rvt .gd { transform-box: fill-box; transform-origin: center; animation: vd-dot linear both; animation-timeline: --rv; }
+  .vd .rvt .h1 { animation-range: cover 29% cover 32%; } .vd .rvt .t1 { animation-range: cover 31% cover 33%; }
+  .vd .rvt .h2 { animation-range: cover 32% cover 35%; } .vd .rvt .t2 { animation-range: cover 34% cover 36%; }
+  .vd .rvt .h3 { animation-range: cover 35% cover 38%; } .vd .rvt .t3 { animation-range: cover 37% cover 39%; }
+  .vd .rvt .h4 { animation-range: cover 38% cover 41%; } .vd .rvt .t4 { animation-range: cover 40% cover 42%; }
+  .vd .rvt .gd { animation-range: cover 42% cover 45%; }
   .vd .deck { view-timeline-name: --deck; }
   .vd .pcard.c1 { animation: vd-deckL linear both; animation-timeline: --deck; animation-range: entry 20% cover 45%; }
   .vd .pcard.c3 { animation: vd-deckR linear both; animation-timeline: --deck; animation-range: entry 20% cover 45%; }
@@ -189,8 +196,40 @@ a { color: inherit; text-decoration: none; } a:hover { color: #2A55C4; }
 .vd .row .art::before { content: ""; position: absolute; width: min(460px, 100%); aspect-ratio: 1; border-radius: 50%; background: var(--wash); }
 .vd .row .art .phone { position: relative; width: 270px; transition: transform .5s var(--ease); }
 .vd .row .art:hover .phone { transform: translateY(-10px) rotate(-2deg); }
-.vd .curve { position: relative; width: 82%; max-width: 380px; overflow: visible; }
-.vd .curve text { font: 600 15px "DM Sans", sans-serif; fill: var(--muted); }
+/* Reviews: today's card and one verse's path, on the blue panel with a faint grid of days */
+.vd .row .art.rvart::before { display: none; }
+.vd .rvp { position: relative; width: 100%; max-width: 560px; min-height: 592px; border-radius: 32px; background: var(--blue); overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 48px 20px; box-sizing: border-box; }
+.vd .rvp::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.28) 1.3px, transparent 1.7px); background-size: 22px 22px; background-position: 11px 11px; -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 20%, transparent 85%); mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 20%, transparent 85%); }
+.vd .rvp::after { content: ""; position: absolute; width: 460px; height: 460px; left: 50%; top: 50%; margin: -250px 0 0 -230px; border-radius: 50%; background: radial-gradient(circle, rgba(157,180,236,.35), rgba(157,180,236,0) 70%); }
+.vd .rvs { position: relative; z-index: 1; width: 100%; max-width: 400px; min-width: 0; display: flex; flex-direction: column; }
+.vd .rvc { position: relative; z-index: 1; border-radius: 26px; background: #fff; padding: 22px 22px 8px; box-shadow: 0 40px 80px -24px rgba(5,12,40,.5); }
+.vd .rvh, .vd .rvf { display: flex; justify-content: space-between; align-items: baseline; }
+.vd .rvh b { font-size: 22px; letter-spacing: -.02em; }
+.vd .rvh span { font-size: 14px; font-weight: 600; color: var(--muted); }
+.vd .rvl { margin-top: 14px; border-radius: 18px; background: var(--card); padding: 4px 16px; }
+.vd .rvr { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.vd .rvr:last-child { border-bottom: 0; }
+.vd .rvr > div { flex: 1; min-width: 0; }
+.vd .rvr b { font-size: 17px; white-space: nowrap; }
+.vd .sw { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-left: 10px; white-space: nowrap; display: inline-block; }
+.vd .sw.s1 { color: var(--muted); } .vd .sw.s3 { color: #4766B5; } .vd .sw.s4 { color: var(--deep); } .vd .sw.s5 { color: var(--gold); }
+.vd .rvr .serif { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vd .rvr i { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; display: grid; place-items: center; }
+.vd .rvr .ck { border: 2px solid #c9cad0; }
+.vd .rvr .tk { background: var(--blue); }
+.vd .rvr .tk svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.vd .rvf { padding: 16px 4px; font-size: 15px; color: var(--muted); }
+.vd .rvf b { font-weight: 600; color: var(--ink); }
+.vd .rvt { margin-top: -18px; padding: 34px 22px 18px; border-radius: 0 0 26px 26px; background: var(--navy); box-shadow: 0 30px 60px -24px rgba(5,12,40,.6); }
+.vd .rvth { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; font-size: 13px; color: #9DB4EC; }
+.vd .rvth .sw { margin-left: 0; }
+.vd .rvth b { font-size: 15px; color: #fff; }
+.vd .rvth span:last-child { margin-left: auto; }
+.vd .rvt svg { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
+.vd .rvt .hp { stroke: #6F8FE0; stroke-width: 1.6; }
+.vd .rvt .dt { fill: #9DB4EC; }
+.vd .rvt text { font: 600 11px "DM Sans", sans-serif; fill: #9DB4EC; text-anchor: middle; }
+.vd .rvt text.g { fill: var(--gold); }
 .vd .tr { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; max-width: 380px; }
 .vd .tr span { padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; transition: background .2s, color .2s, border-color .2s; }
 .vd .tr span:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -231,6 +270,13 @@ a { color: inherit; text-decoration: none; } a:hover { color: #2A55C4; }
   .vd .bubble { top: 56px; font-size: 15px; padding: 12px 15px; }
   .vd .row { gap: 32px; }
   .vd .row .art { min-height: 400px; }
+  .vd .rvp { min-height: 0; padding: 32px 12px; border-radius: 28px; }
+  .vd .rvc { padding: 18px 14px 6px; border-radius: 22px; }
+  .vd .rvl { padding: 2px 12px; }
+  .vd .rvr b { font-size: 16px; }
+  .vd .sw { margin-left: 8px; }
+  .vd .rvr .serif { font-size: 14px; }
+  .vd .rvt { padding: 32px 14px 16px; border-radius: 0 0 22px 22px; }
   .vd .bird { width: 180px; }
   .vd .try { gap: 24px; }
   .vd .pcard { width: 210px; border-width: 4px; }
