@@ -291,7 +291,9 @@ a { color: inherit; text-decoration: none; } a:hover { color: #2A55C4; }
 @keyframes vd-fanRm { from { transform: translateX(0) rotate(0deg) scale(.9); } to { transform: translateX(90px) rotate(7deg); } }
 @media (max-width: 900px) {
   .vd { --sec: 80px; }
-  .vd .card2 { display: none; }
+  .vd .card2 { left: 4%; bottom: 14px; gap: 8px; padding: 10px 14px 10px 10px; font-size: 13px; border-radius: 16px; }
+  .vd .card2 b { height: 30px; padding: 0 10px 0 8px; font-size: 14px; }
+  .vd .card2 b svg { width: 14px; height: 14px; }
   .vd .stage .slot { left: 64%; margin-left: -110px; bottom: -130px; }
   .vd .stage .slot.back { left: 34%; margin-left: -100px; top: 70px; }
   .vd .stage .back .phone { width: 200px; border-radius: 34px; padding: 7px; }
