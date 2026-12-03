@@ -339,6 +339,8 @@ a { color: inherit; text-decoration: none; } a:hover { color: #2A55C4; }
 @media (max-width: 900px) {
   .vd .hero, .vd .try, .vd .row, .vd .close { grid-template-columns: minmax(0, 1fr); }
   .vd .row.flip .text { order: 0; }
+  .vd .try > div:first-child { text-align: center; }   /* one column: verse, chips and prompt sit centred above the parrot */
+  .vd .try .chips { justify-content: center; }
   .vd .stage { height: 500px; }
   .vd .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vd .links { display: none; }
