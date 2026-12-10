@@ -62,10 +62,11 @@ p { margin: 10px 0 0; font-size: 17px; line-height: 1.45; color: #5c5c60; text-a
 </main>
 <script>
 // The iCloud invite's id rides after the # so it never reaches a server or a link preview.
+// With Versura installed, tapping the link opens the app directly; this page is for everyone else.
 (function () {
   var id = location.hash.slice(1);
   if (/^[0-9A-Za-z_-]{8,100}$/.test(id)) {
-    document.getElementById("open").href = "https://www.icloud.com/share/" + id;
+    document.getElementById("open").href = "versura://invite?id=" + id;   // opens the app, which finds the iCloud invite
   } else {
     document.body.className = "broken";
   }

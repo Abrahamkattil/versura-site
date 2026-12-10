@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["S43SBJGZ4P.com.lamptrailhouse.versura"],
+        "components": [
+          { "/": "/join", "comment": "Invite links" },
+          { "/": "/join/*", "comment": "Invite links" }
+        ]
+      }
+    ]
+  }
+}
