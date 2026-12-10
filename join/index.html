@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<title>Learn His word together · Versura</title>
+<meta name="description" content="You're invited to learn Bible verses together on Versura.">
+<link rel="icon" href="/assets/icon.png?v=3">
+<link rel="apple-touch-icon" href="/assets/icon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Versura">
+<meta property="og:title" content="Learn His word together">
+<meta property="og:description" content="You're invited to learn Bible verses together on Versura.">
+<meta property="og:url" content="https://versura.app/join">
+<meta property="og:image" content="https://versura.app/assets/invite.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Versura logo with a red parrot and a teal parrot waving">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: "DM Sans"; src: url("/assets/DMSans.ttf") format("truetype"); font-weight: 100 1000; font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #111113; font-family: "DM Sans", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 460px; min-height: 100dvh; margin: 0 auto; padding: 12px 20px 32px; display: flex; flex-direction: column; }
+.art { position: relative; height: 300px; border-radius: 28px; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #5B82E6 0%, #2A55C4 58%, #1F45A6 100%); }
+.art::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -60px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.12); }
+.brand { position: absolute; left: 18px; top: 18px; display: flex; align-items: center; gap: 9px; color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; z-index: 1; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.red, .teal { position: absolute; bottom: 12px; z-index: 1; }
+.red { left: 50%; margin-left: -128px; height: 196px; }
+.teal { left: 50%; margin-left: 22px; height: 158px; }
+h1 { margin: 28px 0 0; font-size: 30px; line-height: 1.12; letter-spacing: -.5px; text-align: center; }
+p { margin: 10px 0 0; font-size: 17px; line-height: 1.45; color: #5c5c60; text-align: center; }
+.actions { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.open { width: 100%; min-height: 56px; border-radius: 28px; background: #111113; color: #fff; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform .15s; }
+.open:active { transform: scale(.98); }
+.get { min-height: 44px; display: flex; align-items: center; color: #5c5c60; font-size: 15px; font-weight: 600; text-decoration: none; }
+.note { font-size: 14px; color: #8a8a8e; margin-top: 6px; }
+.bad { display: none; }
+.broken .ok { display: none; }
+.broken .bad { display: block; }
+@media (prefers-reduced-motion: reduce) { .open { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="art">
+    <a class="brand" href="/"><img src="/assets/icon.png?v=3" alt="">Versura</a>
+    <img class="red" src="/assets/parrot-wave.png" alt="">
+    <img class="teal" src="/assets/parrot-teal.png" alt="">
+  </div>
+  <h1>You’re invited to learn together</h1>
+  <p class="ok">Learn the same Bible verses and keep each other going.</p>
+  <p class="bad">This invite link looks cut short. Ask your friend to send it again.</p>
+  <div class="actions ok">
+    <a class="open" id="open" href="#">Open the invite</a>
+    <a class="get" href="https://apps.apple.com/app/id6844808828">Don’t have Versura? Get it first</a>
+    <div class="note">Then come back and tap Open the invite.</div>
+  </div>
+</main>
+<script>
+// The iCloud invite's id rides after the # so it never reaches a server or a link preview.
+(function () {
+  var id = location.hash.slice(1);
+  if (/^[0-9A-Za-z_-]{8,100}$/.test(id)) {
+    document.getElementById("open").href = "https://www.icloud.com/share/" + id;
+  } else {
+    document.body.className = "broken";
+  }
+})();
+</script>
+</body>
+</html>
